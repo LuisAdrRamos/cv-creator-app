@@ -6,18 +6,18 @@ import { useCVContext } from "../context/CVContext";
 import { CVPreview } from "../components/CVPreview";
 
 export default function PreviewScreen() {
-  const { cvData } = useCVContext();
+    const { cvData } = useCVContext();
 
-  return (
-    <View style={styles.container}>
-      <CVPreview cvData={cvData} />
-    </View>
-  );
+    return (
+        <View style={styles.container}>
+            <CVPreview cvData={cvData} />
+        </View>
+    );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: "#fff",
-  },
+    container: {
+        flex: 1,
+        backgroundColor: "#fff",
+    },
 });
