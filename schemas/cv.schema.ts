@@ -5,23 +5,23 @@ import { z } from "zod";
 const nameRegex = /^[\p{L}\p{M}]+(?:[ '-][\p{L}\p{M}]+)*$/u;
 
 export const personalInfoSchema = z.object({
-  fullName: z
-    .string()
-    .min(1, "El nombre es obligatorio")
-    .min(3, "Debe tener al menos 3 caracteres")
-    .max(80, "Máximo 80 caracteres")
-    .refine((v: string) => nameRegex.test(v.trim()), {
-      message:
-        "El nombre solo puede contener letras (incluye acentos/ñ), espacios, apostrofes (') y guiones (-)",
-    })
-    .transform((s) => s.replace(/\s+/g, " ").trim()), // ← transformación al final
-  email: z.string().trim().email("Email inválido"),
-  phone: z
-    .string()
-    .optional()
-    .refine((v?: string) => !v || /^[\d+\s()-]{7,20}$/.test(v), "Teléfono inválido"),
-  location: z.string().optional(),
-  summary: z.string().max(300, "Máximo 300 caracteres").optional(),
+    fullName: z
+        .string()
+        .min(1, "El nombre es obligatorio")
+        .min(3, "Debe tener al menos 3 caracteres")
+        .max(80, "Máximo 80 caracteres")
+        .refine((v: string) => nameRegex.test(v.trim()), {
+            message:
+                "El nombre solo puede contener letras (incluye acentos/ñ), espacios, apostrofes (') y guiones (-)",
+        })
+        .transform((s) => s.replace(/\s+/g, " ").trim()), // ← transformación al final
+    email: z.string().trim().email("Email inválido"),
+    phone: z
+        .string()
+        .optional()
+        .refine((v?: string) => !v || /^[\d+\s()-]{7,20}$/.test(v), "Teléfono inválido"),
+    location: z.string().optional(),
+    summary: z.string().max(300, "Máximo 300 caracteres").optional(),
 });
 
 
