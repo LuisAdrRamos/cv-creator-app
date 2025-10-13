@@ -1,6 +1,5 @@
 // app/photo.tsx
 
-import * as ImagePicker from "expo-image-picker";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
@@ -13,6 +12,8 @@ import {
 } from "react-native";
 import { NavigationButton } from "../components/NavigationButton";
 import { useCVContext } from "../context/CVContext";
+
+import * as ImagePicker from "expo-image-picker";
 
 export default function PhotoScreen() {
     const router = useRouter();

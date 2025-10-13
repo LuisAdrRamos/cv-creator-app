@@ -14,7 +14,7 @@ export const personalInfoSchema = z.object({
             message:
                 "El nombre solo puede contener letras (incluye acentos/ñ), espacios, apostrofes (') y guiones (-)",
         })
-        .transform((s) => s.replace(/\s+/g, " ").trim()), // ← transformación al final
+        .transform((s) => s.replace(/\s+/g, " ").trim()),
     email: z.string().trim().email("Email inválido"),
     phone: z
         .string()
