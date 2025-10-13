@@ -1,5 +1,4 @@
 // app/index.tsx
-
 import { useRouter } from "expo-router";
 import React from "react";
 import {
@@ -10,17 +9,29 @@ import {
     TouchableOpacity,
     View,
 } from "react-native";
+import { Alert } from "react-native";
+import { exportCVtoPDF } from "../lib/pdf";
 import { useCVContext } from "../context/CVContext";
 
 export default function HomeScreen() {
     const router = useRouter();
-    const { cvData } = useCVContext();
+    const { cvData, skills } = useCVContext();
 
     const isPersonalInfoComplete =
-        cvData.personalInfo.fullName && cvData.personalInfo.email;
+        !!cvData.personalInfo.fullName && !!cvData.personalInfo.email;
     const hasExperience = cvData.experiences.length > 0;
     const hasEducation = cvData.education.length > 0;
     const hasPhoto = !!cvData.personalInfo.profileImage;
+    const hasSkills = skills && skills.length > 0;
+
+    const handleExport = async () => {
+        try {
+            const uri = await exportCVtoPDF(cvData, skills);
+            Alert.alert("PDF generado", `Ruta: ${uri}`);
+        } catch (e: any) {
+            Alert.alert("Error", e?.message ?? "No se pudo generar el PDF");
+        }
+    };
 
     return (
         <ScrollView
@@ -102,7 +113,28 @@ export default function HomeScreen() {
                 </TouchableOpacity>
             </View>
 
-            {/* Botón de Vista Previa - Más grande y visible */}
+            {/* Sección: Habilidades */}
+            <View style={styles.section}>
+                <Text style={styles.sectionTitle}>4. Habilidades</Text>
+                <Text
+                    style={[
+                        styles.status,
+                        { color: hasSkills ? "#27ae60" : "#e67e22" },
+                    ]}
+                >
+                    {hasSkills ? `✓ ${skills.length} agregada(s)` : "Pendiente"}
+                </Text>
+                <TouchableOpacity
+                    style={styles.button}
+                    onPress={() => router.push("/skills")}
+                >
+                    <Text style={styles.buttonText}>
+                        {hasSkills ? "Gestionar" : "Agregar"}
+                    </Text>
+                </TouchableOpacity>
+            </View>
+
+            {/* Botón de Vista Previa */}
             <View style={styles.previewSection}>
                 <TouchableOpacity
                     style={styles.previewButton}
@@ -114,7 +146,18 @@ export default function HomeScreen() {
                 </TouchableOpacity>
             </View>
 
-            {/* Espacio adicional al final para evitar que el último elemento quede oculto */}
+            <View style={styles.previewSection}>
+                <TouchableOpacity
+                    style={[styles.previewButton, { backgroundColor: "#1abc9c" }]}
+                    onPress={handleExport}
+                    activeOpacity={0.85}
+                >
+                    <Text style={styles.previewButtonIcon}>📄</Text>
+                    <Text style={styles.previewButtonText}>Exportar a PDF y compartir</Text>
+                </TouchableOpacity>
+            </View>
+
+            {/* Espacio adicional */}
             <View style={styles.bottomSpacer} />
         </ScrollView>
     );
