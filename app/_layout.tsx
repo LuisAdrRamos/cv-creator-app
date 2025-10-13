@@ -20,7 +20,7 @@ export default function RootLayout() {
           }}
         >
           <Stack.Screen name="index" options={{ title: "Creador de CV" }} />
-          <Stack.Screen name="profileImage" options={{ title: "Tomar fotografia" }} />
+          <Stack.Screen name="photo" options={{ title: "Tomar fotografia" }} />
           <Stack.Screen name="personal-info" options={{ title: "Información Personal" }} />
           <Stack.Screen name="experience" options={{ title: "Experiencia" }} />
           <Stack.Screen name="education" options={{ title: "Educación" }} />
